@@ -22,17 +22,6 @@ export default function BusinessInfo({ locale }: { locale: Locale }) {
           </div>
         ))}
       </dl>
-      <h2 className="section-title mt-14">{t.servicesTitle}</h2>
-      <ul className="mt-6 grid gap-4">
-        {t.services.map((service) => (
-          <li key={service.name} className="rounded-xl border border-white/10 bg-white/[0.025] p-5">
-            <a href={service.href} className="text-lg font-semibold text-zinc-100 underline-offset-4 hover:underline">
-              {service.name} <span aria-hidden="true" className="text-zinc-500">↗</span>
-            </a>
-            <p className="mt-2 leading-7 text-zinc-400">{service.description}</p>
-          </li>
-        ))}
-      </ul>
       <p className="mt-10 text-sm leading-7 text-zinc-500"><LinkedText text={t.note} /></p>
     </main>
   );

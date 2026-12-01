@@ -16,15 +16,13 @@ type BusinessCopy = {
   title: string;
   intro: string;
   rows: BusinessRow[];
-  servicesTitle: string;
-  services: { name: string; href: string; description: string }[];
   note: string;
 };
 
 export const businessCopy: Record<Locale, BusinessCopy> = {
   ja: {
     metaTitle: "事業者情報 — Doraking",
-    metaDescription: "Doraking（個人事業）の事業者情報と提供サービス。",
+    metaDescription: "Doraking（個人事業）の事業者情報。",
     title: "事業者情報",
     intro: "Doraking は、ソフトウェアと Web サービス、モバイルアプリを開発・運営する個人事業です。",
     rows: [
@@ -44,20 +42,11 @@ export const businessCopy: Record<Locale, BusinessCopy> = {
         value: "ご請求があった場合には、遅滞なく電子メールでお知らせします。上記のお問い合わせ先までご連絡ください。"
       }
     ],
-    servicesTitle: "提供サービス",
-    services: [
-      {
-        name: "Meeplia",
-        href: "https://meeplia.app",
-        description:
-          "リバーシ・将棋・チェスなどの二人用ボードゲームを、コンピューターや友人と遊べるサービスです。Web 版を公開中で、iOS / Android アプリを準備しています。"
-      }
-    ],
     note: "所在地では郵便物の受け取りのみを行っており、来訪には対応していません。お問い合わせは電子メールでお願いします。"
   },
   en: {
     metaTitle: "Business information — Doraking",
-    metaDescription: "Business information and services of Doraking, a sole proprietorship in Japan.",
+    metaDescription: "Business information of Doraking, a sole proprietorship in Japan.",
     title: "Business information",
     intro: "Doraking is a sole proprietorship in Japan that develops and operates software, web services and mobile apps.",
     rows: [
@@ -75,15 +64,6 @@ export const businessCopy: Record<Locale, BusinessCopy> = {
       {
         label: "Owner name and phone",
         value: "Provided by email without delay on request. Please write to the contact address above."
-      }
-    ],
-    servicesTitle: "Services",
-    services: [
-      {
-        name: "Meeplia",
-        href: "https://meeplia.app",
-        description:
-          "Classic two-player board games such as Reversi, Shogi and Chess, played against the computer or with friends. The web version is live; iOS and Android apps are in preparation."
       }
     ],
     note: "The address receives mail only and does not accept visitors. Please contact us by email."
@@ -135,9 +115,9 @@ export const privacyCopy: Record<Locale, PrivacyCopy> = {
         ]
       },
       {
-        heading: "5. 各サービスの個人情報の取り扱い",
+        heading: "5. 各アプリ・サービスの個人情報の取り扱い",
         body: [
-          "当事業者が提供する各サービスの個人情報の取り扱いは、各サービスのプライバシーポリシーに定めます。Meeplia: https://meeplia.app/privacy"
+          "当事業者が提供する各アプリ・サービスでの個人情報の取り扱いは、それぞれのプライバシーポリシーに定め、各アプリ・サービス内またはアプリストアの掲載ページでお知らせします。"
         ]
       },
       {
@@ -187,9 +167,9 @@ export const privacyCopy: Record<Locale, PrivacyCopy> = {
         ]
       },
       {
-        heading: "5. Our services",
+        heading: "5. Our apps and services",
         body: [
-          "Each service we provide has its own privacy policy. Meeplia: https://meeplia.app/privacy"
+          "Each app or service we provide has its own privacy policy, available within that app or service or on its app store listing."
         ]
       },
       {
