@@ -18,22 +18,9 @@ The site is built with Next.js, TypeScript, Tailwind CSS, and static export. It 
 
 ## Language Support
 
-The portfolio is available in English and Japanese as separate static routes.
+English and Japanese share the same URL, https://doraking.xyz/. The header switcher changes the language in place and keeps the current section. The site remembers the selection in `localStorage` under `portfolio-language`. On a first visit it uses Japanese for a Japanese browser locale and English otherwise.
 
-| Language | URL |
-|----------|-----|
-| English  | `/en/` |
-| Japanese | `/ja/` |
-
-The root URL (`/`) is a lightweight redirect page. It checks `localStorage` for a previously saved preference first:
-
-- If `portfolio-language` is set to `en`, it redirects to `/en/`.
-- If `portfolio-language` is set to `ja`, it redirects to `/ja/`.
-- If no preference is saved, the browser language (`navigator.language`) is checked. A browser language starting with `ja` redirects to `/ja/`; all others redirect to `/en/`. The detected language is saved to `localStorage` before redirecting.
-
-`window.location.replace()` is used for all redirects so the root URL is not added to browser history.
-
-A language switcher in the site header lets users switch between English and Japanese at any time. The selection is saved to `localStorage` under the key `portfolio-language` and the user is taken to the equivalent section in the chosen language (e.g. `/en/#projects` → `/ja/#projects`).
+Existing links to `/en/` and `/ja/` select that language and update the address to `/`, preserving the query string and section fragment.
 
 To clear the saved preference and trigger browser-language detection again:
 
@@ -52,7 +39,7 @@ Open `http://localhost:3000`.
 
 The dev server serves:
 
-- `http://localhost:3000/` — language redirect page
+- `http://localhost:3000/` — bilingual portfolio
 - `http://localhost:3000/en/` — English portfolio
 - `http://localhost:3000/ja/` — Japanese portfolio
 
@@ -64,7 +51,7 @@ npm run build
 
 The static export is written to `out/`. The following files are generated:
 
-- `out/index.html` — language redirect
+- `out/index.html` — bilingual portfolio
 - `out/en/index.html` — English portfolio
 - `out/ja/index.html` — Japanese portfolio
 
