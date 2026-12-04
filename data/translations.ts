@@ -2,6 +2,7 @@ export type Locale = "en" | "ja";
 
 export const translations = {
   en: {
+    description: "Portfolio of Doraking, a Quantum Developer.",
     hero: {
       name: "Doraking",
       role: "Quantum Developer",
@@ -28,6 +29,7 @@ export const translations = {
     }
   },
   ja: {
+    description: "Quantum Developer、Dorakingのポートフォリオ。",
     hero: {
       name: "Doraking",
       role: "Quantum Developer",

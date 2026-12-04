@@ -1,7 +1,12 @@
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { translations, type Locale } from "@/data/translations";
 
-export default function SiteHeader({ locale }: { locale: Locale }) {
+type Props = {
+  locale: Locale;
+  onLanguageChange: (locale: Locale) => void;
+};
+
+export default function SiteHeader({ locale, onLanguageChange }: Props) {
   const t = translations[locale].navigation;
   return (
     <header className="page-width">
@@ -13,7 +18,7 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
           <a className="transition hover:text-white" href="#awards">{t.awards}</a>
           <a className="transition hover:text-white" href="#contact">{t.contact}</a>
         </nav>
-        <LanguageSwitcher locale={locale} />
+        <LanguageSwitcher locale={locale} onChange={onLanguageChange} />
       </div>
     </header>
   );
