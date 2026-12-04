@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "../globals.css";
 
 export const metadata: Metadata = {
-  title: "Doraking — Quantum & Blockchain Developer",
+  title: "Doraking — Quantum Developer",
   robots: { index: false }
 };
 

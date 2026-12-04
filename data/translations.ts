@@ -4,7 +4,7 @@ export const translations = {
   en: {
     hero: {
       name: "Doraking",
-      role: "Quantum & Blockchain Developer",
+      role: "Quantum Developer",
       description: "I turn research and experimental ideas into software for learning, creating, and exploring.",
       ctaProjects: "Explore projects",
       avatarAlt: "Doraking’s profile picture"
@@ -30,7 +30,7 @@ export const translations = {
   ja: {
     hero: {
       name: "Doraking",
-      role: "Quantum & Blockchain Developer",
+      role: "Quantum Developer",
       description: "研究と実験的なアイデアを、学び・創作・探索のためのソフトウェアにしています。",
       ctaProjects: "プロジェクトを見る",
       avatarAlt: "Dorakingのプロフィール画像"
