@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "../globals.css";
+import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 
 const siteUrl = "https://dorakingx.github.io";
@@ -59,6 +60,7 @@ export default function JaLayout({ children }: { children: React.ReactNode }) {
       <body className="font-sans antialiased">
         <SiteHeader locale="ja" />
         {children}
+        <SiteFooter locale="ja" />
       </body>
     </html>
   );

@@ -13,8 +13,10 @@ export default function LanguageSwitcher({ locale }: Props) {
     } catch {
       // Navigation still works when browser storage is unavailable.
     }
-    const hash = window.location.hash;
-    window.location.href = `/${newLocale}/${hash}`;
+    const { pathname, hash } = window.location;
+    // Keep the current sub-page (e.g. /en/privacy/ -> /ja/privacy/).
+    const rest = pathname.replace(/^\/(en|ja)(\/|$)/, "");
+    window.location.href = `/${newLocale}/${rest}${hash}`;
   };
 
   return (
