@@ -1,5 +1,5 @@
 export const socialLinks = [
-  { name: "Medium", handle: "@doraking", href: "https://medium.com/@doraking", icon: "medium" },
+  { name: "GitHub", handle: "@dorakingx", href: "https://github.com/dorakingx", icon: "github" },
   { name: "X", handle: "@dorakingxyz", href: "https://x.com/dorakingxyz", icon: "x" },
   { name: "YouTube", handle: "@dorakingxyz", href: "https://www.youtube.com/@dorakingxyz", icon: "youtube" },
   { name: "Substack", handle: "@doraking", href: "https://substack.com/@doraking", icon: "substack" },
