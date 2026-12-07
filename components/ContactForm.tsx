@@ -40,7 +40,7 @@ export default function ContactForm({ locale }: { locale: Locale }) {
 
   return (
     <form action={formEndpoint} method="post" aria-labelledby="contact-title"
-      onSubmit={submit} onInput={() => setStatus("idle")} className="mt-6 max-w-2xl">
+      onSubmit={submit} onInput={() => setStatus("idle")} className="mt-6 w-full">
       <fieldset disabled={status === "sending"} className="grid gap-4 text-sm font-medium text-zinc-200 sm:grid-cols-2">
         <label>
           {t.name}
