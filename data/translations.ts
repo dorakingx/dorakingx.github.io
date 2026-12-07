@@ -24,8 +24,18 @@ export const translations = {
       }
     },
     contact: {
-      title: "Let’s connect.",
-      body: "For collaborations, research, or a conversation about what’s next."
+      title: "Contact",
+      body: "Get in touch about a project, research, or a collaboration.",
+      name: "Name (optional)",
+      email: "Your email",
+      message: "Message",
+      send: "Send message",
+      sending: "Sending…",
+      received: "Thank you. Your message has been received.",
+      failed: "We couldn’t confirm your submission. Please try again or email us directly.",
+      privacy: "FormToMail stores your message and forwards it by email.",
+      privacyLink: "Privacy policy",
+      direct: "Email directly"
     }
   },
   ja: {
@@ -51,8 +61,18 @@ export const translations = {
       }
     },
     contact: {
-      title: "つながりましょう。",
-      body: "コラボレーション、研究、次のアイデアについて。"
+      title: "お問い合わせ",
+      body: "プロジェクトや研究、共同制作について、お気軽にご連絡ください。",
+      name: "お名前（任意）",
+      email: "返信先メールアドレス",
+      message: "お問い合わせ内容",
+      send: "送信する",
+      sending: "送信中…",
+      received: "お問い合わせを受け付けました。ありがとうございます。",
+      failed: "送信を確認できませんでした。もう一度お試しいただくか、メールで直接ご連絡ください。",
+      privacy: "入力内容は FormToMail に保存され、メールで届きます。",
+      privacyLink: "プライバシーポリシー",
+      direct: "メールでのお問い合わせ"
     }
   }
 } as const;
