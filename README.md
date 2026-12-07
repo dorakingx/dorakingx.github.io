@@ -164,9 +164,10 @@ All other UI text (intro, navigation, section headers, etc.) lives in `data/tran
 The English and Japanese pages share four sections: Doraking’s introduction
 (including About), Selected Projects, Selected Awards, and Contact. Selected Awards includes Q11
 Emergency’s first place at the IIIT Dharwad node of the Qollab × IonQ Global
-Quantum Hackathon 2026, with a link to the event results. Contact shows GitHub,
-X, YouTube, Substack, Bluesky, and Reddit in that order, using the shared profiles
-in `data/social-links.ts`.
+Quantum Hackathon 2026, with a link to the event results. The bilingual contact
+form forwards enquiries to `support@doraking.xyz` through FormToMail. Its public
+endpoint is in `components/ContactForm.tsx`. The form is followed by GitHub, X,
+YouTube, Substack, Bluesky, and Reddit, using the profiles in `data/social-links.ts`.
 
 Project cards use local WebP previews, short descriptions, three tags, website /
 GitHub links, and the repository update date. Stars and primary-language metadata
