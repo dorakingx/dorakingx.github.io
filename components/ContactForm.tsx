@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import { translations, type Locale } from "@/data/translations";
 
 const contactEmail = "contact@doraking.xyz";
-const formEndpoint = "https://getformtomail.com/f/4hcmp4238t";
+const formEndpoint = "https://doraking-xyz-contact.doraking.workers.dev/contact";
 const fieldClass = "mt-2 block w-full rounded-lg border border-white/20 bg-white/[0.04] px-3 py-2.5 text-base text-zinc-100 focus:border-teal-200 focus:outline focus:outline-1 focus:outline-teal-200";
 
 type Status = "idle" | "sending" | "received" | "failed";
@@ -54,10 +54,11 @@ export default function ContactForm({ locale }: { locale: Locale }) {
           {t.message}
           <textarea className={fieldClass} name="message" rows={5} maxLength={5000} required />
         </label>
+        <input type="hidden" name="locale" value={locale} />
         <input type="text" name="_gotcha" hidden tabIndex={-1} autoComplete="off" />
         <p className="text-sm font-normal leading-6 text-zinc-400 sm:col-span-2">
           {t.privacy}{" "}
-          <a className="underline underline-offset-4" href="https://getformtomail.com/privacy">{t.privacyLink}</a>
+          <a className="underline underline-offset-4" href="https://www.cloudflare.com/privacypolicy/">{t.privacyLink}</a>
         </p>
         <button className="primary-link justify-self-start disabled:opacity-60" type="submit">
           {status === "sending" ? t.sending : t.send}
