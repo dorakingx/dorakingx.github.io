@@ -33,8 +33,8 @@ export const translations = {
       sending: "Sending…",
       received: "Thank you. Your message has been received.",
       failed: "We couldn’t confirm your submission. Please try again or email us directly.",
-      privacy: "FormToMail stores your message and forwards it by email.",
-      privacyLink: "Privacy policy",
+      privacy: "Cloudflare delivers your message by email. This site keeps no copy.",
+      privacyLink: "Cloudflare privacy policy",
       direct: "Email directly"
     }
   },
@@ -70,8 +70,8 @@ export const translations = {
       sending: "送信中…",
       received: "お問い合わせを受け付けました。ありがとうございます。",
       failed: "送信を確認できませんでした。もう一度お試しいただくか、メールで直接ご連絡ください。",
-      privacy: "入力内容は FormToMail に保存され、メールで届きます。",
-      privacyLink: "プライバシーポリシー",
+      privacy: "お問い合わせはCloudflareを通じてメールで受け取ります。入力内容はこのサイトには保存しません。",
+      privacyLink: "Cloudflareのプライバシーポリシー",
       direct: "メールでのお問い合わせ"
     }
   }

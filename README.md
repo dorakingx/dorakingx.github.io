@@ -14,7 +14,7 @@ Because this is a GitHub Pages user site, the published URL is:
 https://dorakingx.github.io/
 ```
 
-The site is built with Next.js, TypeScript, Tailwind CSS, and static export. It has no backend, database, or paid external service dependency.
+The site is built with Next.js, TypeScript, Tailwind CSS, and static export. A Cloudflare Worker delivers contact form messages by email.
 
 ## Language Support
 
@@ -164,9 +164,8 @@ All other UI text (intro, navigation, section headers, etc.) lives in `data/tran
 The English and Japanese pages share four sections: Doraking’s introduction
 (including About), Selected Projects, Selected Awards, and Contact. Selected Awards includes Q11
 Emergency’s first place at the IIIT Dharwad node of the Qollab × IonQ Global
-Quantum Hackathon 2026, with a link to the event results. The bilingual contact
-form forwards enquiries to `support@doraking.xyz` through FormToMail. Its public
-endpoint is in `components/ContactForm.tsx`. The form is followed by GitHub, X,
+Quantum Hackathon 2026, with a link to the event results. Both languages use
+`contact@doraking.xyz` for direct email and form submissions. The form is followed by GitHub, X,
 YouTube, Substack, Bluesky, and Reddit, using the profiles in `data/social-links.ts`.
 
 Project cards use local WebP previews, short descriptions, three tags, website /
@@ -189,3 +188,17 @@ Image sources (captured / retrieved 2026-10-19):
 - Qisquiz: https://qisquiz.vercel.app, home screen
 - Social logos: https://github.com/simple-icons/simple-icons (CC0), stored in
   `public/social-icons/`. Brand names and marks belong to their respective owners.
+
+## Contact form
+
+The static form in `components/ContactForm.tsx` posts to
+`https://doraking-xyz-contact.doraking.workers.dev/contact`. The Worker in
+`worker/contact.mjs` sends plain text through Cloudflare Email Service. It
+fixes the sender and recipient to `contact@doraking.xyz` and sets Reply-To to
+the visitor's email. It does not log or store submissions.
+
+GitHub Pages only deploys the front end. To update the Worker separately,
+run `npm test` and then `npx wrangler@4 deploy --config worker/wrangler.json`
+in the Doraking Cloudflare account. The binding restricts delivery to the
+contact address. Keep Email Sending enabled for the domain and the inbound
+forwarding rule active. Verify delivery and Reply-To in the receiving mailbox.
