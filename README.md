@@ -166,7 +166,7 @@ The English and Japanese pages share four sections: Doraking’s introduction
 Emergency’s first place at the IIIT Dharwad node of the Qollab × IonQ Global
 Quantum Hackathon 2026, with a link to the event results. Both languages use
 `contact@doraking.xyz` for direct email and form submissions. The form is followed by X,
-YouTube, Substack, Bluesky, Reddit, and Mastodon, using the profiles in `data/social-links.ts`.
+YouTube, Substack, Bluesky, Mastodon, and Reddit, using the profiles in `data/social-links.ts`.
 
 Project cards use local WebP previews, short descriptions, three tags, website /
 GitHub links, and the repository update date. Stars and primary-language metadata
