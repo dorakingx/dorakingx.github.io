@@ -165,7 +165,7 @@ The English and Japanese pages share four sections: Doraking’s introduction
 (including About), Selected Projects, Selected Awards, and Contact. Selected Awards includes Q11
 Emergency’s first place at the IIIT Dharwad node of the Qollab × IonQ Global
 Quantum Hackathon 2026, with a link to the event results. The bilingual contact
-form forwards enquiries to `support@doraking.xyz` through FormToMail. Its public
+form forwards enquiries to `contact@doraking.xyz` through FormToMail. Its public
 endpoint is in `components/ContactForm.tsx`. The form is followed by GitHub, X,
 YouTube, Substack, Bluesky, and Reddit, using the profiles in `data/social-links.ts`.
 
