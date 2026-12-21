@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import { translations, type Locale } from "@/data/translations";
 
 const contactEmail = "contact@doraking.xyz";
-const formEndpoint = "https://getformtomail.com/f/yuzc2piumf";
+const formEndpoint = "https://getformtomail.com/f/4hcmp4238t";
 const fieldClass = "mt-2 block w-full rounded-lg border border-white/20 bg-white/[0.04] px-3 py-2.5 text-base text-zinc-100 focus:border-teal-200 focus:outline focus:outline-1 focus:outline-teal-200";
 
 type Status = "idle" | "sending" | "received" | "failed";
