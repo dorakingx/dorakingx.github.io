@@ -36,7 +36,7 @@ export default function LanguageSwitcher({ locale, onChange }: Props) {
             : "rounded-full min-h-9 px-2 text-xs font-medium text-zinc-400 transition hover:text-white"
         }
       >
-        日本語
+        JP
       </button>
     </nav>
   );
