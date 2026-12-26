@@ -201,6 +201,12 @@ The static form in `components/ContactForm.tsx` posts to
 fixes the sender and recipient to `contact@doraking.xyz` and sets Reply-To to
 the visitor's email. It does not log or store submissions.
 
+The privacy policy in `data/business.ts` tells visitors what the form sends,
+through whom, and what may be kept. It mentions Cloudflare's delivery records
+because the Email preview setting of a sending domain, on by default, keeps
+sent messages for about seven days. When the form, the Worker or the mail
+service changes, update the policy in both languages in the same pull request.
+
 GitHub Pages only deploys the front end. To update the Worker separately,
 run `npm test` and then `npx wrangler@4 deploy --config worker/wrangler.json`
 in the Doraking Cloudflare account. The binding restricts delivery to the

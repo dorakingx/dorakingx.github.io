@@ -3,7 +3,7 @@ import type { Locale } from "@/data/translations";
 // Public business details for Doraking (sole proprietorship).
 // Only business contact points belong here: never a personal name, home address,
 // private phone number or private email address.
-export const businessEmail = "support@doraking.xyz";
+export const businessEmail = "contact@doraking.xyz";
 
 // Date the business page and privacy policy take effect. Update on publication.
 export const policyEffectiveDate = { en: "January 1, 2027", ja: "2027年1月1日" } as const;
@@ -93,14 +93,16 @@ export const privacyCopy: Record<Locale, PrivacyCopy> = {
         heading: "1. このウェブサイトで取得する情報",
         body: [
           "このウェブサイトは、Cookie、アクセス解析、広告を使用していません。",
-          "表示言語の設定は、お使いのブラウザ内（localStorage）にのみ保存し、当事業者には送信されません。",
+          "表示言語の設定は、お使いのブラウザ内（localStorage）にのみ保存し、お問い合わせフォームの送信時を除き、当事業者には送信されません。",
           "このウェブサイトは GitHub Pages（GitHub, Inc.）で配信しています。GitHub はセキュリティ確保のため、閲覧者の IP アドレスなどを記録することがあります。詳しくは GitHub のプライバシーステートメントをご覧ください。"
         ]
       },
       {
         heading: "2. お問い合わせで取得する情報と利用目的",
         body: [
-          "電子メールでお問い合わせいただいた場合、メールアドレス、お名前（記載があれば）、お問い合わせ内容を取得し、回答と必要な連絡のためにのみ利用します。",
+          "お問い合わせフォームまたは電子メールでお問い合わせいただいた場合、メールアドレス、お名前（記載があれば）、お問い合わせ内容を取得し、回答と必要な連絡のためにのみ利用します。",
+          "フォームの送信内容は、Cloudflare, Inc. のサービスを通じて、電子メールとして当事業者に届きます。このウェブサイトには保存しませんが、Cloudflare が配信の記録として一時的に保持することがあります。",
+          "フォームの連続送信を防ぐため、送信元の IP アドレスを送信回数の確認に一時的に使用します。フォームから届くメールに IP アドレスは含まれません。",
           "お問い合わせのメールは、Cloudflare, Inc. のメール転送サービスを経由して、当事業者が利用する Google LLC のメールサービスで受信・保管します。"
         ]
       },
@@ -123,7 +125,7 @@ export const privacyCopy: Record<Locale, PrivacyCopy> = {
       {
         heading: "6. 開示等のご請求とお問い合わせ",
         body: [
-          "保有個人データの開示、訂正、利用停止等のご請求、個人情報の取り扱いに関するご質問は、support@doraking.xyz までご連絡ください。ご本人であることを確認したうえで、遅滞なく対応します。",
+          `保有個人データの開示、訂正、利用停止等のご請求、個人情報の取り扱いに関するご質問は、${businessEmail} までご連絡ください。ご本人であることを確認したうえで、遅滞なく対応します。`,
           "当事業者の所在地は事業者情報ページに記載しています。代表者の氏名は、ご請求があった場合に遅滞なくお知らせします。"
         ]
       },
@@ -136,7 +138,7 @@ export const privacyCopy: Record<Locale, PrivacyCopy> = {
   },
   en: {
     metaTitle: "Privacy policy — Doraking",
-    metaDescription: "How Doraking handles personal information on doraking.xyz and in email enquiries.",
+    metaDescription: "How Doraking handles personal information on doraking.xyz and in enquiries.",
     title: "Privacy policy",
     intro:
       "Doraking (“we”) handles personal information on this website (doraking.xyz) and in enquiries sent to us as described below.",
@@ -145,14 +147,16 @@ export const privacyCopy: Record<Locale, PrivacyCopy> = {
         heading: "1. Information collected on this website",
         body: [
           "This website does not use cookies, analytics or advertising.",
-          "Your language preference is stored only in your browser (localStorage) and is never sent to us.",
+          "Your language preference is stored only in your browser (localStorage) and is sent to us only when you submit the contact form.",
           "This website is served by GitHub Pages (GitHub, Inc.). GitHub may log visitors’ IP addresses for security purposes; see GitHub’s Privacy Statement for details."
         ]
       },
       {
-        heading: "2. Email enquiries",
+        heading: "2. Enquiries",
         body: [
-          "When you email us, we receive your email address, your name if you include it, and your message, and use them only to reply and to follow up on your enquiry.",
+          "When you use the contact form or email us, we receive your email address, your name if you include it, and your message, and use them only to reply and to follow up on your enquiry.",
+          "What you send with the form reaches us as an email through the services of Cloudflare, Inc. This website does not store it, but Cloudflare may keep it for a short time as a delivery record.",
+          "To limit repeated submissions, the form briefly uses your IP address to count them. The email the form sends us does not include it.",
           "Enquiry emails pass through Cloudflare, Inc.’s email routing service and are received and stored in the Google LLC email service we use."
         ]
       },
@@ -175,7 +179,7 @@ export const privacyCopy: Record<Locale, PrivacyCopy> = {
       {
         heading: "6. Requests and contact",
         body: [
-          "To request access to, correction of or deletion of your personal data, or to ask about this policy, email support@doraking.xyz. We will verify your identity and respond without delay.",
+          `To request access to, correction of or deletion of your personal data, or to ask about this policy, email ${businessEmail}. We will verify your identity and respond without delay.`,
           "Our business address is on the business information page. The owner’s name is provided without delay on request."
         ]
       },
