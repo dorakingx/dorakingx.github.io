@@ -1,11 +1,12 @@
 import LinkedText from "@/components/LinkedText";
+import SubPage from "@/components/SubPage";
 import { privacyCopy } from "@/data/business";
 import type { Locale } from "@/data/translations";
 
 export default function PrivacyPolicy({ locale }: { locale: Locale }) {
   const t = privacyCopy[locale];
   return (
-    <main id="main" className="page-width section-space">
+    <SubPage locale={locale}>
       <article className="max-w-3xl">
         <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">{t.title}</h1>
         <p className="mt-4 text-base leading-8 text-zinc-400">{t.intro}</p>
@@ -19,6 +20,6 @@ export default function PrivacyPolicy({ locale }: { locale: Locale }) {
         ))}
         <p className="mt-12 text-sm text-zinc-500">{t.effective}</p>
       </article>
-    </main>
+    </SubPage>
   );
 }

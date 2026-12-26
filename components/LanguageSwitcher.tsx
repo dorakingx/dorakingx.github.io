@@ -4,28 +4,17 @@ import type { Locale } from "@/data/translations";
 
 type Props = {
   locale: Locale;
+  onChange: (locale: Locale) => void;
 };
 
-export default function LanguageSwitcher({ locale }: Props) {
-  const handleSwitch = (newLocale: Locale) => {
-    try {
-      localStorage.setItem("portfolio-language", newLocale);
-    } catch {
-      // Navigation still works when browser storage is unavailable.
-    }
-    const { pathname, hash } = window.location;
-    // Keep the current sub-page (e.g. /en/privacy/ -> /ja/privacy/).
-    const rest = pathname.replace(/^\/(en|ja)(\/|$)/, "");
-    window.location.href = `/${newLocale}/${rest}${hash}`;
-  };
-
+export default function LanguageSwitcher({ locale, onChange }: Props) {
   return (
     <nav
-      aria-label="Language switcher"
+      aria-label={locale === "ja" ? "言語切り替え" : "Language switcher"}
       className="flex items-center gap-1 rounded-full border border-white/15 bg-white/[0.025] px-2 py-1"
     >
       <button
-        onClick={() => handleSwitch("en")}
+        onClick={() => onChange("en")}
         aria-current={locale === "en" ? "true" : undefined}
         className={
           locale === "en"
@@ -39,7 +28,7 @@ export default function LanguageSwitcher({ locale }: Props) {
         |
       </span>
       <button
-        onClick={() => handleSwitch("ja")}
+        onClick={() => onChange("ja")}
         aria-current={locale === "ja" ? "true" : undefined}
         className={
           locale === "ja"
@@ -47,7 +36,7 @@ export default function LanguageSwitcher({ locale }: Props) {
             : "rounded-full min-h-9 px-2 text-xs font-medium text-zinc-400 transition hover:text-white"
         }
       >
-        日本語
+        JP
       </button>
     </nav>
   );

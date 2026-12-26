@@ -1,0 +1,15 @@
+{
+  "name": "doraking-xyz-contact",
+  "main": "contact.mjs",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "send_email": [
+    { "name": "MAIL", "allowed_destination_addresses": ["contact@doraking.xyz"] }
+  ],
+  "ratelimits": [
+    { "name": "PER_CLIENT", "namespace_id": "810601", "simple": { "limit": 3, "period": 60 } },
+    { "name": "PER_LOCATION", "namespace_id": "810602", "simple": { "limit": 15, "period": 60 } }
+  ]
+}

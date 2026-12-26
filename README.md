@@ -14,26 +14,15 @@ Because this is a GitHub Pages user site, the published URL is:
 https://dorakingx.github.io/
 ```
 
-The site is built with Next.js, TypeScript, Tailwind CSS, and static export. It has no backend, database, or paid external service dependency.
+The site is built with Next.js, TypeScript, Tailwind CSS, and static export. A Cloudflare Worker delivers contact form messages by email.
 
 ## Language Support
 
-The portfolio is available in English and Japanese as separate static routes.
+English and Japanese share the same URL, https://doraking.xyz/. The header switcher changes the language in place and keeps the current section. The site remembers the selection in `localStorage` under `portfolio-language`. On a first visit it uses Japanese for a Japanese browser locale and English otherwise.
 
-| Language | URL |
-|----------|-----|
-| English  | `/en/` |
-| Japanese | `/ja/` |
+Existing links to `/en/` and `/ja/` select that language and update the address to `/`, preserving the query string and section fragment.
 
-The root URL (`/`) is a lightweight redirect page. It checks `localStorage` for a previously saved preference first:
-
-- If `portfolio-language` is set to `en`, it redirects to `/en/`.
-- If `portfolio-language` is set to `ja`, it redirects to `/ja/`.
-- If no preference is saved, the browser language (`navigator.language`) is checked. A browser language starting with `ja` redirects to `/ja/`; all others redirect to `/en/`. The detected language is saved to `localStorage` before redirecting.
-
-`window.location.replace()` is used for all redirects so the root URL is not added to browser history.
-
-A language switcher in the site header lets users switch between English and Japanese at any time. The selection is saved to `localStorage` under the key `portfolio-language` and the user is taken to the equivalent section in the chosen language (e.g. `/en/#projects` → `/ja/#projects`).
+The business information and privacy pages keep one address per language, such as `/en/privacy/` and `/ja/privacy/`. There the switcher opens the same page in the other language.
 
 To clear the saved preference and trigger browser-language detection again:
 
@@ -52,9 +41,10 @@ Open `http://localhost:3000`.
 
 The dev server serves:
 
-- `http://localhost:3000/` — language redirect page
+- `http://localhost:3000/` — bilingual portfolio
 - `http://localhost:3000/en/` — English portfolio
 - `http://localhost:3000/ja/` — Japanese portfolio
+- `http://localhost:3000/ja/business/` and `/ja/privacy/`, and the same under `/en/` — business information and privacy policy
 
 ## Production Build
 
@@ -64,9 +54,10 @@ npm run build
 
 The static export is written to `out/`. The following files are generated:
 
-- `out/index.html` — language redirect
+- `out/index.html` — bilingual portfolio
 - `out/en/index.html` — English portfolio
 - `out/ja/index.html` — Japanese portfolio
+- `out/{en,ja}/business/index.html` and `out/{en,ja}/privacy/index.html` — business information and privacy policy
 
 ## GitHub Pages Setup
 
@@ -170,16 +161,16 @@ secret.
 
 ## Updating Translations
 
-All other UI text (intro, navigation, section headers, etc.) lives in `data/translations.ts`, organised by locale (`en` / `ja`).
+All other UI text (intro, navigation, section headers, etc.) lives in `data/translations.ts`, organised by locale (`en` / `ja`). The text of the business information page, the privacy policy and the footer lives in `data/business.ts`.
 
 ## Portfolio layout and images
 
 The English and Japanese pages share four sections: Doraking’s introduction
 (including About), Selected Projects, Selected Awards, and Contact. Selected Awards includes Q11
 Emergency’s first place at the IIIT Dharwad node of the Qollab × IonQ Global
-Quantum Hackathon 2026, with a link to the event results. Contact shows Medium,
-X, YouTube, Substack, Bluesky, and Reddit in that order, using the shared profiles
-in `data/social-links.ts`.
+Quantum Hackathon 2026, with a link to the event results. Both languages use
+`contact@doraking.xyz` for direct email and form submissions. The form is followed by X,
+YouTube, Substack, Bluesky, Mastodon, and Reddit, using the profiles in `data/social-links.ts`.
 
 Project cards use local WebP previews, short descriptions, three tags, website /
 GitHub links, and the repository update date. Stars and primary-language metadata
@@ -201,3 +192,17 @@ Image sources (captured / retrieved 2026-10-19):
 - Qisquiz: https://qisquiz.vercel.app, home screen
 - Social logos: https://github.com/simple-icons/simple-icons (CC0), stored in
   `public/social-icons/`. Brand names and marks belong to their respective owners.
+
+## Contact form
+
+The static form in `components/ContactForm.tsx` posts to
+`https://doraking-xyz-contact.doraking.workers.dev/contact`. The Worker in
+`worker/contact.mjs` sends plain text through Cloudflare Email Service. It
+fixes the sender and recipient to `contact@doraking.xyz` and sets Reply-To to
+the visitor's email. It does not log or store submissions.
+
+GitHub Pages only deploys the front end. To update the Worker separately,
+run `npm test` and then `npx wrangler@4 deploy --config worker/wrangler.json`
+in the Doraking Cloudflare account. The binding restricts delivery to the
+contact address. Keep Email Sending enabled for the domain and the inbound
+forwarding rule active. Verify delivery and Reply-To in the receiving mailbox.

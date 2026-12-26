@@ -2,9 +2,10 @@ export type Locale = "en" | "ja";
 
 export const translations = {
   en: {
+    description: "Portfolio of Doraking, a Quantum Developer.",
     hero: {
       name: "Doraking",
-      role: "Quantum & Blockchain Developer",
+      role: "Quantum Developer",
       description: "I turn research and experimental ideas into software for learning, creating, and exploring.",
       ctaProjects: "Explore projects",
       avatarAlt: "Doraking’s profile picture"
@@ -23,14 +24,25 @@ export const translations = {
       }
     },
     contact: {
-      title: "Let’s connect.",
-      body: "For collaborations, research, or a conversation about what’s next."
+      title: "Contact",
+      body: "Get in touch about a project, research, or a collaboration.",
+      name: "Name (optional)",
+      email: "Your email",
+      message: "Message",
+      send: "Send message",
+      sending: "Sending…",
+      received: "Thank you. Your message has been received.",
+      failed: "We couldn’t confirm your submission. Please try again or email us directly.",
+      privacy: "Cloudflare delivers your message by email. This site keeps no copy.",
+      privacyLink: "Cloudflare privacy policy",
+      direct: "Email directly"
     }
   },
   ja: {
+    description: "Quantum Developer、Dorakingのポートフォリオ。",
     hero: {
       name: "Doraking",
-      role: "Quantum & Blockchain Developer",
+      role: "Quantum Developer",
       description: "研究と実験的なアイデアを、学び・創作・探索のためのソフトウェアにしています。",
       ctaProjects: "プロジェクトを見る",
       avatarAlt: "Dorakingのプロフィール画像"
@@ -49,8 +61,18 @@ export const translations = {
       }
     },
     contact: {
-      title: "つながりましょう。",
-      body: "コラボレーション、研究、次のアイデアについて。"
+      title: "お問い合わせ",
+      body: "プロジェクトや研究、共同制作について、お気軽にご連絡ください。",
+      name: "お名前（任意）",
+      email: "返信先メールアドレス",
+      message: "お問い合わせ内容",
+      send: "送信する",
+      sending: "送信中…",
+      received: "お問い合わせを受け付けました。ありがとうございます。",
+      failed: "送信を確認できませんでした。もう一度お試しいただくか、メールで直接ご連絡ください。",
+      privacy: "お問い合わせはCloudflareを通じてメールで受け取ります。入力内容はこのサイトには保存しません。",
+      privacyLink: "Cloudflareのプライバシーポリシー",
+      direct: "メールでのお問い合わせ"
     }
   }
 } as const;
