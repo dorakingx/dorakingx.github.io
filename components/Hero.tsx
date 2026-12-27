@@ -14,11 +14,12 @@ export default function Hero({ locale = "en" }: { locale?: Locale }) {
           <p className="text-xl font-medium leading-relaxed text-zinc-100 sm:text-2xl">{t.role}</p>
           <p className="mt-4 max-w-xl text-base leading-8 text-zinc-400 sm:text-lg">{t.description}</p>
           <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 sm:gap-x-6">
-            <a href="#projects" className="primary-link">
+            <a href="#projects" className="primary-link max-sm:gap-3">
               {t.ctaProjects} <span aria-hidden="true">↓</span>
             </a>
             <a href="https://github.com/dorakingx" target="_blank" rel="noreferrer"
               aria-label={t.githubProfile} className="project-link text-zinc-200">
+              <img src="/social-icons/github.svg" alt="" aria-hidden="true" width={20} height={20} className="invert" />
               GitHub <span aria-hidden="true">↗</span>
             </a>
           </div>
