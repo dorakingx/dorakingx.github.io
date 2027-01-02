@@ -8,6 +8,7 @@ export const translations = {
       role: "Quantum Developer",
       description: "I turn research and experimental ideas into software for learning, creating, and exploring.",
       ctaProjects: "Explore projects",
+      githubProfile: "GitHub profile for @dorakingx",
       avatarAlt: "Doraking’s profile picture"
     },
     navigation: { about: "About", projects: "Projects", awards: "Awards", contact: "Contact", skip: "Skip to content" },
@@ -45,6 +46,7 @@ export const translations = {
       role: "Quantum Developer",
       description: "研究と実験的なアイデアを、学び・創作・探索のためのソフトウェアにしています。",
       ctaProjects: "プロジェクトを見る",
+      githubProfile: "GitHubプロフィール（@dorakingx）",
       avatarAlt: "Dorakingのプロフィール画像"
     },
     navigation: { about: "About", projects: "Projects", awards: "Awards", contact: "Contact", skip: "本文へ移動" },
