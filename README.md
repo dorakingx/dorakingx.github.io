@@ -22,6 +22,8 @@ English and Japanese share the same URL, https://doraking.xyz/. The header switc
 
 Existing links to `/en/` and `/ja/` select that language and update the address to `/`, preserving the query string and section fragment.
 
+The business information and privacy pages keep one address per language, such as `/en/privacy/` and `/ja/privacy/`. There the switcher opens the same page in the other language.
+
 To clear the saved preference and trigger browser-language detection again:
 
 ```js
@@ -42,6 +44,7 @@ The dev server serves:
 - `http://localhost:3000/` — bilingual portfolio
 - `http://localhost:3000/en/` — English portfolio
 - `http://localhost:3000/ja/` — Japanese portfolio
+- `http://localhost:3000/ja/business/` and `/ja/privacy/`, and the same under `/en/` — business information and privacy policy
 
 ## Production Build
 
@@ -54,6 +57,7 @@ The static export is written to `out/`. The following files are generated:
 - `out/index.html` — bilingual portfolio
 - `out/en/index.html` — English portfolio
 - `out/ja/index.html` — Japanese portfolio
+- `out/{en,ja}/business/index.html` and `out/{en,ja}/privacy/index.html` — business information and privacy policy
 
 ## GitHub Pages Setup
 
@@ -157,7 +161,7 @@ secret.
 
 ## Updating Translations
 
-All other UI text (intro, navigation, section headers, etc.) lives in `data/translations.ts`, organised by locale (`en` / `ja`).
+All other UI text (intro, navigation, section headers, etc.) lives in `data/translations.ts`, organised by locale (`en` / `ja`). The text of the business information page, the privacy policy and the footer lives in `data/business.ts`.
 
 ## Portfolio layout and images
 
@@ -196,6 +200,12 @@ The static form in `components/ContactForm.tsx` posts to
 `worker/contact.mjs` sends plain text through Cloudflare Email Service. It
 fixes the sender and recipient to `contact@doraking.xyz` and sets Reply-To to
 the visitor's email. It does not log or store submissions.
+
+The privacy policy in `data/business.ts` tells visitors what the form sends,
+through whom, and what may be kept. It mentions Cloudflare's delivery records
+because the Email preview setting of a sending domain, on by default, keeps
+sent messages for about seven days. When the form, the Worker or the mail
+service changes, update the policy in both languages in the same pull request.
 
 GitHub Pages only deploys the front end. To update the Worker separately,
 run `npm test` and then `npx wrangler@4 deploy --config worker/wrangler.json`

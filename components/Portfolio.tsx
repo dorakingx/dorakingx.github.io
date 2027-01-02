@@ -5,28 +5,10 @@ import Contact from "@/components/Contact";
 import FeaturedProjects from "@/components/FeaturedProjects";
 import Hero from "@/components/Hero";
 import SelectedAwards from "@/components/SelectedAwards";
+import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { translations, type Locale } from "@/data/translations";
-
-const preferenceKey = "portfolio-language";
-
-function preferredLanguage(): Locale {
-  try {
-    const saved = localStorage.getItem(preferenceKey);
-    if (saved === "en" || saved === "ja") return saved;
-  } catch {
-    // Fall back to the browser's language when storage is disabled.
-  }
-  return navigator.language.toLowerCase().startsWith("ja") ? "ja" : "en";
-}
-
-function rememberLanguage(locale: Locale) {
-  try {
-    localStorage.setItem(preferenceKey, locale);
-  } catch {
-    // The current page can still switch languages without storage.
-  }
-}
+import { preferredLanguage, rememberLanguage } from "@/lib/language";
 
 export default function Portfolio({ entryLocale }: { entryLocale?: Locale }) {
   const [locale, setLocale] = useState<Locale>(entryLocale ?? "en");
@@ -64,6 +46,7 @@ export default function Portfolio({ entryLocale }: { entryLocale?: Locale }) {
         <SelectedAwards locale={locale} />
         <Contact locale={locale} />
       </main>
+      <SiteFooter locale={locale} />
     </>
   );
 }

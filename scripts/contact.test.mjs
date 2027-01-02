@@ -84,3 +84,8 @@ test("the page and worker share one destination and the binding cannot be used a
   assert.ok(page.includes(endpoint));
   assert.ok(page.includes(inbox));
 });
+
+test("the business page, the privacy policy and the footer name no other address than the form", () => {
+  const copy = readFileSync(new URL("../data/business.ts", import.meta.url), "utf8");
+  assert.deepEqual([...new Set(copy.match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g))], [inbox]);
+});
